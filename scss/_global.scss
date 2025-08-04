@@ -1,0 +1,42 @@
+// Import local Fonts
+
+@font-face {
+  font-family: "Barlow Medium";
+  src: url("../font/BarlowSemiCondensed-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Barlow SemiBold";
+  src: url("../font/BarlowSemiCondensed-SemiBold.ttf");
+  font-weight: 600;
+}
+
+// Global styles
+
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 69.375rem;
+  margin-inline: auto;
+}
+
+body {
+  background-color: #f6f5f6;
+  margin-top: 229px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Barlow Medium", sans-serif;
+  font-size: 13px;
+  line-height: 140%;
+  @media (max-width: 768px) {
+    margin-top: 83px;
+  }
+}

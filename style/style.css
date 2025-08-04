@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "Barlow Medium";
+  src: url("../font/BarlowSemiCondensed-Medium.ttf");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Barlow SemiBold";
+  src: url("../font/BarlowSemiCondensed-SemiBold.ttf");
+  font-weight: 600;
+}
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 69.375rem;
+  margin-inline: auto;
+}
+
+body {
+  background-color: #f6f5f6;
+  margin-top: 229px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Barlow Medium", sans-serif;
+  font-size: 13px;
+  line-height: 140%;
+}
+@media (max-width: 768px) {
+  body {
+    margin-top: 83px;
+  }
+}
+
+.card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  font-family: "Barlow SemiBold", sans-serif;
+}
+.card__review {
+  font-size: 20px;
+  line-height: 120%;
+}
+.card__comment {
+  font-family: "Barlow Medium", sans-serif;
+  font-size: 13px;
+  line-height: 140%;
+}
+.grid {
+  max-width: 1110px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  column-gap: 32px;
+  row-gap: 24px;
+  grid-template-areas: "p p p p p p g g g h h h" "p p p p p p g g g h h h" "w w w d d d d d d h h h" "w w w d d d d d d h h h";
+}
+.grid__item {
+  border-radius: 8px;
+  box-shadow: 40px 60px 50px -47px rgba(72, 85, 106, 0.2470588235);
+}
+.grid__item--purple {
+  background-color: #7541c8;
+  grid-area: p;
+  background-image: url(../images/bg-pattern-quotation.svg);
+  background-repeat: no-repeat;
+  background-position: top 0 right 14%;
+}
+.grid__item--grey {
+  background-color: #48556a;
+  grid-area: g;
+}
+.grid__item--dark-blue {
+  background-color: #19212e;
+  grid-area: d;
+}
+.grid__item--white-left {
+  background-color: #ffffff;
+  grid-area: h;
+}
+.grid__item--white {
+  background-color: #ffffff;
+  grid-area: w;
+}
+@media (max-width: 768px) {
+  .grid {
+    max-width: 647px;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    column-gap: 32px;
+    row-gap: 32px;
+    grid-template-areas: "p p p p p p p p" "g g g g w w w w " "d d d d d d d d " "h h h h h h h h ";
+  }
+}
+.grid__item--purple {
+  background-position: top 0 right 31%;
+}
+@media (max-width: 375px) {
+  .grid {
+    align-items: center;
+    max-width: 305px;
+    grid-template-columns: none;
+    grid-template-rows: repeat(5, fit-content(0%));
+    column-gap: 0px;
+    row-gap: 32px;
+    grid-template-areas: "p " "g " "w " "d " "h ";
+  }
+  .grid__item--purple {
+    background-image: none;
+  }
+}
+
+/*                                  *\
+
+It looks like a bit of a mess here, but first I wrote styles for each 
+card with a maximum nesting of 2 and then I just merged what was common.
+
+\*                                  */
+.grid__item--purple .user__status,
+.grid__item--purple .card__comment {
+  color: #eee5ff;
+}
+
+.grid__item--purple .card__review,
+.grid__item--grey .card__review,
+.grid__item--purple .user__name,
+.grid__item--grey .user__name,
+.grid__item--dark-blue .user__name,
+.grid__item--dark-blue .user__status {
+  color: #ffffff;
+}
+
+.grid__item--grey .card__comment,
+.grid__item--grey .user__status,
+.grid__item--dark-blue .card__comment {
+  color: #e7eaee;
+}
+
+.grid__item--white-left .user__name,
+.grid__item--white-left .card__review,
+.grid__item--white .user__name {
+  color: #48556a;
+}
+
+.grid__item--white-left .user__status,
+.grid__item--white-left .card__comment,
+.grid__item--white .user__status {
+  color: #676d7e;
+}
+
+.grid__item--dark-blue .card__review {
+  color: #cfcfcf;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  column-gap: 16px;
+}
+.user__img {
+  border-radius: 50%;
+}
+.user__info {
+  display: flex;
+  flex-direction: column;
+  row-gap: 4px;
+  font-family: "Barlow Medium", sans-serif;
+  line-height: 110%;
+}
+.user__name {
+  font-size: 13px;
+  font-weight: 500;
+}
+.user__status {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.grid__item--purple .user__img,
+.grid__item--dark-blue .user__img {
+  border: 2px solid #a775f1;
+}

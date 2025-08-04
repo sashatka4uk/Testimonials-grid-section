@@ -1,0 +1,23 @@
+@use "variables";
+
+.card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  font-family: "Barlow SemiBold", sans-serif;
+
+  &__review {
+    font-size: 20px;
+    line-height: 120%;
+  }
+
+  &__comment {
+    font-family: "Barlow Medium", sans-serif;
+    font-size: 13px;
+    line-height: 140%;
+  }
+
+  @media (max-width: 375px) {
+  }
+}

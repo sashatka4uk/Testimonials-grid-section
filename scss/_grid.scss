@@ -1,0 +1,122 @@
+@use "variables";
+.grid {
+  max-width: 1110px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  column-gap: 32px;
+  row-gap: 24px;
+  grid-template-areas:
+    "p p p p p p g g g h h h"
+    "p p p p p p g g g h h h"
+    "w w w d d d d d d h h h"
+    "w w w d d d d d d h h h";
+  &__item {
+    border-radius: 8px;
+    box-shadow: 40px 60px 50px -47px #48556a3f;
+  }
+  &__item--purple {
+    background-color: variables.$color-purple-500;
+    grid-area: p;
+    background-image: url(../images/bg-pattern-quotation.svg);
+    background-repeat: no-repeat;
+    background-position: top 0 right 14%;
+  }
+
+  &__item--grey {
+    background-color: variables.$color-grey-500;
+    grid-area: g;
+  }
+
+  &__item--dark-blue {
+    background-color: variables.$color-dark-blue;
+    grid-area: d;
+  }
+
+  &__item--white-left {
+    background-color: variables.$color-white;
+    grid-area: h;
+  }
+
+  &__item--white {
+    background-color: variables.$color-white;
+    grid-area: w;
+  }
+
+  @media (max-width: 768px) {
+    max-width: 647px;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    column-gap: 32px;
+    row-gap: 32px;
+    grid-template-areas:
+      "p p p p p p p p"
+      "g g g g w w w w "
+      "d d d d d d d d "
+      "h h h h h h h h ";
+  }
+  &__item--purple {
+    background-position: top 0 right 31%;
+  }
+
+  @media (max-width: 375px) {
+    align-items: center;
+    max-width: 305px;
+    grid-template-columns: none;
+    grid-template-rows: repeat(5, fit-content(0%));
+    column-gap: 0px;
+    row-gap: 32px;
+    grid-template-areas:
+      "p "
+      "g "
+      "w "
+      "d "
+      "h ";
+
+    &__item--purple {
+      background-image: none;
+    }
+  }
+}
+
+/*                                  *\
+
+It looks like a bit of a mess here, but first I wrote styles for each 
+card with a maximum nesting of 2 and then I just merged what was common.
+
+\*                                  */
+.grid__item--purple .user__status,
+.grid__item--purple .card__comment {
+  color: variables.$color-purple-50;
+}
+
+.grid__item--purple .card__review,
+.grid__item--grey .card__review,
+.grid__item--purple .user__name,
+.grid__item--grey .user__name,
+.grid__item--dark-blue .user__name,
+.grid__item--dark-blue .user__status {
+  color: variables.$color-white;
+}
+
+.grid__item--grey .card__comment,
+.grid__item--grey .user__status,
+.grid__item--dark-blue .card__comment {
+  color: variables.$color-grey-100;
+}
+
+.grid__item--white-left .user__name,
+.grid__item--white-left .card__review,
+.grid__item--white .user__name {
+  color: variables.$color-grey-500;
+}
+
+.grid__item--white-left .user__status,
+.grid__item--white-left .card__comment,
+.grid__item--white .user__status {
+  color: variables.$color-grey-400;
+}
+
+.grid__item--dark-blue .card__review {
+  color: variables.$color-grey-200;
+}
